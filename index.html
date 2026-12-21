@@ -19,13 +19,13 @@ main{max-width:19em;padding:1.5rem}b{display:block;font:68px/1.6 Georgia;text-sh
  }
  try{
   const key=await crypto.subtle.importKey('raw',Uint8Array.from(k.match(/../g),s=>parseInt(s,16)),'AES-GCM',false,['decrypt'])
-  const read=async file=>{
-   const response=await fetch('./'+file+'.bin')
+  const read=async (file,options)=>{
+   const response=await fetch('./'+file+'.bin',options)
    if(!response.ok)throw Error('Unavailable')
    const bytes=new Uint8Array(await response.arrayBuffer())
    return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(file)},key,bytes.subarray(12))
   }
-  const doc=new TextDecoder().decode(await read('winter51'))
+  const doc=new TextDecoder().decode(await read(new URLSearchParams(location.search).get('v')==='51'?'winter51':'winter52'))
   window.readFilm=read
   const cache=new Map()
   window.winterCard=i=>{
