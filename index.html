@@ -7,7 +7,10 @@
 <style>
 body{margin:0;background:radial-gradient(ellipse at 50% 36%,#102b55,#020819 72%);color:#ffe4af;min-height:100vh;min-height:100dvh;text-align:center;display:grid;place-items:center;font:16px/1.9 system-ui}
 main{max-width:19em;padding:1.5rem}b{display:block;font:68px/1.6 Georgia;text-shadow:0 0 28px #ffbb59}span{color:#c3d5eb;font-size:14px}
-</style></head><body><main><b>✧</b><div id="info">正在点亮圣诞树…</div><span id="tip"></span></main>
+#bar{width:min(58vw,15rem);height:3px;margin:1.4rem auto .55rem;background:#ffdfa126;border-radius:2px}
+#bar i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#db9748,#ffe2a0,#fff5da);box-shadow:0 0 12px #ffbf62aa}
+#pct{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.1em;color:#ffdc98}
+</style></head><body><main><b>✧</b><div id="info">正在为你点亮星光…</div><div id="progress" hidden><div id="bar"><i></i></div><div id="pct">0%</div></div><span id="tip"></span></main>
 <script>(()=>{function N(l,j){let i=new Uint8Array([99,124,119,123,242,107,111,197,48,1,103,43,254,215,171,118,202,130,201,125,250,89,71,240,173,212,162,175,156,164,114,192,183,253,147,38,54,63,247,204,52,165,229,241,113,216,49,21,4,199,35,195,24,150,5,154,7,18,128,226,235,39,178,117,9,131,44,26,27,110,90,160,82,59,214,179,41,227,47,132,83,209,0,237,32,252,177,91,106,203,190,57,74,76,88,207,208,239,170,251,67,77,51,133,69,249,2,127,80,60,159,168,81,163,64,143,146,157,56,245,188,182,218,33,16,255,243,210,205,12,19,236,95,151,68,23,196,167,126,61,100,93,25,115,96,129,79,220,34,42,144,136,70,238,184,20,222,94,11,219,224,50,58,10,73,6,36,92,194,211,172,98,145,149,228,121,231,200,55,109,141,213,78,169,108,86,244,234,101,122,174,8,186,120,37,46,28,166,180,198,232,221,116,31,75,189,139,138,112,62,181,102,72,3,246,14,97,53,87,185,134,193,29,158,225,248,152,17,105,217,142,148,155,30,135,233,206,85,40,223,140,161,137,13,191,230,66,104,65,153,45,15,176,84,187,22]),A=new Uint32Array(256),p=new Uint32Array(256),T=new Uint32Array(256),d=new Uint32Array(256);for(let e=0;e<256;e++){let s=i[e],U=(s<<1^(s&128?27:0))&255,n=U^s,o=U<<24|s<<16|s<<8|n;A[e]=o>>>0,p[e]=(o>>>8|o<<24)>>>0,T[e]=(o>>>16|o<<16)>>>0,d[e]=(o>>>24|o<<8)>>>0}let E=new Uint32Array(16);for(let e=0;e<16;e++){let s=e,U=0;for(let n=0;n<4;n++)U>>>=1,s&1&&(U^=3774873600),s>>>=1;E[e]=U>>>0}function h(e,s,U,n,o,r){let c=(e^l[0])>>>0,a=(s^l[1])>>>0,w=(U^l[2])>>>0,y=(n^l[3])>>>0;for(let v=4;v<56;v+=4){let R=(A[c>>>24]^p[a>>>16&255]^T[w>>>8&255]^d[y&255]^l[v])>>>0,x=(A[a>>>24]^p[w>>>16&255]^T[y>>>8&255]^d[c&255]^l[v+1])>>>0,S=(A[w>>>24]^p[y>>>16&255]^T[c>>>8&255]^d[a&255]^l[v+2])>>>0,M=(A[y>>>24]^p[c>>>16&255]^T[a>>>8&255]^d[w&255]^l[v+3])>>>0;c=R,a=x,w=S,y=M}let t=(i[c>>>24]<<24|i[a>>>16&255]<<16|i[w>>>8&255]<<8|i[y&255])^l[56],O=(i[a>>>24]<<24|i[w>>>16&255]<<16|i[y>>>8&255]<<8|i[c&255])^l[57],B=(i[w>>>24]<<24|i[y>>>16&255]<<16|i[c>>>8&255]<<8|i[a&255])^l[58],u=(i[y>>>24]<<24|i[c>>>16&255]<<16|i[a>>>8&255]<<8|i[w&255])^l[59];o[r]=t>>>24,o[r+1]=t>>>16,o[r+2]=t>>>8,o[r+3]=t,o[r+4]=O>>>24,o[r+5]=O>>>16,o[r+6]=O>>>8,o[r+7]=O,o[r+8]=B>>>24,o[r+9]=B>>>16,o[r+10]=B>>>8,o[r+11]=B,o[r+12]=u>>>24,o[r+13]=u>>>16,o[r+14]=u>>>8,o[r+15]=u}function f(e){let s=0,U=0,n=0,o=0;for(let r=3;r>=0;r--){let c=e[r];for(let a=0;a<32;a+=4){let w=c>>>a&15,y=w*4,t=E[o&15];o=o>>>4|n<<28,n=n>>>4|U<<28,U=U>>>4|s<<28,s=s>>>4^t,s^=j[y],U^=j[y+1],n^=j[y+2],o^=j[y+3]}}e[0]=s>>>0,e[1]=U>>>0,e[2]=n>>>0,e[3]=o>>>0}function m(e,s){let U=s.length&-16;for(let n=0;n<U;n+=16)e[0]^=(s[n]<<24|s[n+1]<<16|s[n+2]<<8|s[n+3])>>>0,e[1]^=(s[n+4]<<24|s[n+5]<<16|s[n+6]<<8|s[n+7])>>>0,e[2]^=(s[n+8]<<24|s[n+9]<<16|s[n+10]<<8|s[n+11])>>>0,e[3]^=(s[n+12]<<24|s[n+13]<<16|s[n+14]<<8|s[n+15])>>>0,f(e);if(U<s.length){let n=new Uint8Array(16);n.set(s.subarray(U)),e[0]^=(n[0]<<24|n[1]<<16|n[2]<<8|n[3])>>>0,e[1]^=(n[4]<<24|n[5]<<16|n[6]<<8|n[7])>>>0,e[2]^=(n[8]<<24|n[9]<<16|n[10]<<8|n[11])>>>0,e[3]^=(n[12]<<24|n[13]<<16|n[14]<<8|n[15])>>>0,f(e)}}return function(s,U){let n=s.length-28;if(n<0){let g=Error("OperationError");throw g.name="OperationError",g}let o=s.subarray(0,12),r=s.subarray(12,12+n),c=s.subarray(12+n),a=(o[0]<<24|o[1]<<16|o[2]<<8|o[3])>>>0,w=(o[4]<<24|o[5]<<16|o[6]<<8|o[7])>>>0,y=(o[8]<<24|o[9]<<16|o[10]<<8|o[11])>>>0,t=new Uint32Array(4);m(t,U),m(t,r);let O=U.length*8,B=n*8;t[0]^=Math.floor(O/4294967296)>>>0,t[1]^=O>>>0,t[2]^=Math.floor(B/4294967296)>>>0,t[3]^=B>>>0,f(t);let u=new Uint8Array(16);h(a,w,y,1,u,0),u[0]^=t[0]>>>24,u[1]^=t[0]>>>16,u[2]^=t[0]>>>8,u[3]^=t[0],u[4]^=t[1]>>>24,u[5]^=t[1]>>>16,u[6]^=t[1]>>>8,u[7]^=t[1],u[8]^=t[2]>>>24,u[9]^=t[2]>>>16,u[10]^=t[2]>>>8,u[11]^=t[2],u[12]^=t[3]>>>24,u[13]^=t[3]>>>16,u[14]^=t[3]>>>8,u[15]^=t[3];let v=0;for(let g=0;g<16;g++)v|=u[g]^c[g];if(v){let g=Error("OperationError");throw g.name="OperationError",g}let R=new Uint8Array(n),x=new Uint8Array(16),S=2,M=n&-16;for(let g=0;g<M;g+=16){h(a,w,y,S++,x,0);for(let L=0;L<16;L++)R[g+L]=r[g+L]^x[L]}if(M<n){h(a,w,y,S,x,0);for(let g=0;M+g<n;g++)R[M+g]=r[M+g]^x[g]}return R.buffer}}var b=new Uint8Array([99,124,119,123,242,107,111,197,48,1,103,43,254,215,171,118,202,130,201,125,250,89,71,240,173,212,162,175,156,164,114,192,183,253,147,38,54,63,247,204,52,165,229,241,113,216,49,21,4,199,35,195,24,150,5,154,7,18,128,226,235,39,178,117,9,131,44,26,27,110,90,160,82,59,214,179,41,227,47,132,83,209,0,237,32,252,177,91,106,203,190,57,74,76,88,207,208,239,170,251,67,77,51,133,69,249,2,127,80,60,159,168,81,163,64,143,146,157,56,245,188,182,218,33,16,255,243,210,205,12,19,236,95,151,68,23,196,167,126,61,100,93,25,115,96,129,79,220,34,42,144,136,70,238,184,20,222,94,11,219,224,50,58,10,73,6,36,92,194,211,172,98,145,149,228,121,231,200,55,109,141,213,78,169,108,86,244,234,101,122,174,8,186,120,37,46,28,166,180,198,232,221,116,31,75,189,139,138,112,62,181,102,72,3,246,14,97,53,87,185,134,193,29,158,225,248,152,17,105,217,142,148,155,30,135,233,206,85,40,223,140,161,137,13,191,230,66,104,65,153,45,15,176,84,187,22]),_=[1,2,4,8,16,32,64,128,27,54];function $(l){let j=new Uint32Array(60);for(let i=0;i<8;i++)j[i]=(l[4*i]<<24|l[4*i+1]<<16|l[4*i+2]<<8|l[4*i+3])>>>0;for(let i=8;i<60;i++){let A=j[i-1];i%8===0?A=(b[A>>>16&255]<<24|b[A>>>8&255]<<16|b[A&255]<<8|b[A>>>24])^_[(i/8|0)-1]<<24:i%8===4&&(A=b[A>>>24]<<24|b[A>>>16&255]<<16|b[A>>>8&255]<<8|b[A&255]),j[i]=(j[i-8]^A)>>>0}return j}function D(l){let j=new Uint8Array(16),i=N(l,new Uint32Array(64)),A=new Uint32Array([l[0],l[1],l[2],l[3]]),p=new Uint32Array(256),T=new Uint32Array(256),d=new Uint32Array(256),E=new Uint32Array(256);for(let c=0;c<256;c++){let a=b[c],w=(a<<1^(a&128?27:0))&255,y=w^a,t=w<<24|a<<16|a<<8|y;p[c]=t>>>0,T[c]=(t>>>8|t<<24)>>>0,d[c]=(t>>>16|t<<16)>>>0,E[c]=(t>>>24|t<<8)>>>0}let h=A[0],f=A[1],m=A[2],e=A[3];for(let c=4;c<56;c+=4){let a=(p[h>>>24]^T[f>>>16&255]^d[m>>>8&255]^E[e&255]^l[c])>>>0,w=(p[f>>>24]^T[m>>>16&255]^d[e>>>8&255]^E[h&255]^l[c+1])>>>0,y=(p[m>>>24]^T[e>>>16&255]^d[h>>>8&255]^E[f&255]^l[c+2])>>>0,t=(p[e>>>24]^T[h>>>16&255]^d[f>>>8&255]^E[m&255]^l[c+3])>>>0;h=a,f=w,m=y,e=t}let s=((b[h>>>24]<<24|b[f>>>16&255]<<16|b[m>>>8&255]<<8|b[e&255])^l[56])>>>0,U=((b[f>>>24]<<24|b[m>>>16&255]<<16|b[e>>>8&255]<<8|b[h&255])^l[57])>>>0,n=((b[m>>>24]<<24|b[e>>>16&255]<<16|b[h>>>8&255]<<8|b[f&255])^l[58])>>>0,o=((b[e>>>24]<<24|b[h>>>16&255]<<16|b[f>>>8&255]<<8|b[m&255])^l[59])>>>0,r=new Uint32Array(64);r[32]=s,r[33]=U,r[34]=n,r[35]=o;for(let c=4;c>=1;c>>=1){let a=c*2*4,w=c*4,y=r[a],t=r[a+1],O=r[a+2],B=r[a+3],u=B&1;B=B>>>1|O<<31,O=O>>>1|t<<31,t=t>>>1|y<<31,y=y>>>1^(u?3774873600:0),r[w]=y>>>0,r[w+1]=t>>>0,r[w+2]=O>>>0,r[w+3]=B>>>0}for(let c=3;c<16;c++){if((c&c-1)===0)continue;let a=c&-c,w=c^a,y=w*4,t=a*4,O=c*4;r[O]=r[y]^r[t],r[O+1]=r[y+1]^r[t+1],r[O+2]=r[y+2]^r[t+2],r[O+3]=r[y+3]^r[t+3]}return r}function G(l){let j=$(l),i=D(j),A=N(j,i),p=null,T=0,d=new Map;try{let E=`const d=(${N.toString()})(new Uint32Array(${JSON.stringify(Array.from(j))}),new Uint32Array(${JSON.stringify(Array.from(i))}));onmessage=e=>{const{id,buf,aad}=e.data;try{const out=d(new Uint8Array(buf),new Uint8Array(aad));postMessage({id,out},[out])}catch(err){postMessage({id,err:err.name||'Error'})}};`,h=URL.createObjectURL(new Blob([E],{type:"text/javascript"}));p=new Worker(h),URL.revokeObjectURL(h),p.onmessage=f=>{let m=d.get(f.data.id);if(m)if(d.delete(f.data.id),f.data.err){let e=Error(f.data.err);e.name=f.data.err,m.reject(e)}else m.resolve(f.data.out)},p.onerror=()=>{p?.terminate(),p=null;for(let f of d.values())try{f.resolve(A(f.packet,f.aad))}catch(m){f.reject(m)}d.clear()}}catch{p=null}return async(E,h)=>{if(!p)return A(E,h);let f=++T;return new Promise((m,e)=>{d.set(f,{resolve:m,reject:e,packet:E,aad:h});let s=E.slice().buffer,U=h.slice().buffer;p.postMessage({id:f,buf:s,aad:U},[s,U])})}}globalThis.__createAesGcmDecryptor=G;})();
 
 (async()=>{
@@ -34,7 +37,8 @@ main{max-width:19em;padding:1.5rem}b{display:block;font:68px/1.6 Georgia;text-sh
    const bytes=new Uint8Array(await response.arrayBuffer())
    return decrypt(bytes,file)
   }
-  const version=({51:'winter51',52:'winter52',53:'winter53',54:'winter54'})[Number(new URLSearchParams(location.search).get('v'))]||'winter55'
+  const params=new URLSearchParams(location.search)
+  const version=({51:'winter51',52:'winter52',53:'winter53',54:'winter54'})[Number(params.get('v'))]||'winter55'
   const loadDoc=async()=>{try{return await read(version)}catch(e){if(e?.name==='OperationError')throw e;await new Promise(r=>setTimeout(r,700));return read(version)}}
   const doc=new TextDecoder().decode(await loadDoc())
   window.readFilm=read
@@ -44,6 +48,72 @@ main{max-width:19em;padding:1.5rem}b{display:block;font:68px/1.6 Georgia;text-sh
    if(!cache.has(name))cache.set(name,read(name).then(data=>URL.createObjectURL(new Blob([data],{type:'image/jpeg'}))).catch(e=>{cache.delete(name);throw e}))
    return cache.get(name)
   }
+  function canResume(){
+   try{
+    const data=JSON.parse(localStorage.getItem('snowlight.v55.table'))
+    const age=Date.now()-data?.at
+    return age>=0&&age<1800000&&[1,2,3].includes(data.mask)
+   }catch{return false}
+  }
+  async function preload(){
+   const files=['tree55.mp4','star52.bin','bell.bin']
+   const bar=document.querySelector('#bar i'),pct=document.getElementById('pct')
+   document.getElementById('progress').hidden=false
+   window.__preloaded=new Map()
+   let shown=0,target=0,frame
+   function paint(value){
+    bar.style.width=value+'%'
+    pct.textContent=Math.floor(value)+'%'
+   }
+   function animate(){
+    shown=Math.min(target,shown+Math.max(.2,(target-shown)*.18))
+    paint(shown)
+    frame=requestAnimationFrame(animate)
+   }
+   animate()
+   for(const [index,file] of files.entries()){
+    const controller=new AbortController()
+    let timer
+    function resetTimeout(){
+     clearTimeout(timer)
+     timer=setTimeout(()=>controller.abort(),15000)
+    }
+    try{
+     resetTimeout()
+     const response=await fetch('./'+file,{signal:controller.signal})
+     if(!response.ok)throw Error('Unavailable')
+     const reader=response.body?.getReader?.()
+     let data
+     if(reader){
+      const total=Number(response.headers.get('content-length')),chunks=[]
+      let loaded=0
+      while(true){
+       const {done,value}=await reader.read()
+       if(done)break
+       resetTimeout()
+       chunks.push(value)
+       loaded+=value.byteLength
+       if(total>0)target=100*(index+Math.min(.99,loaded/total))/files.length
+      }
+      data=await new Blob(chunks).arrayBuffer()
+     }else data=await response.arrayBuffer()
+     if(file==='tree55.mp4'){
+      window.__preloaded.set(file,URL.createObjectURL(new Blob([data],{type:'video/mp4'})))
+     }else{
+      const name=file.slice(0,-4)
+      window.__preloaded.set(name,await decrypt(new Uint8Array(data),name))
+     }
+    }catch{
+     // The player can retry missing assets when their scene starts.
+    }finally{
+     clearTimeout(timer)
+     target=100*(index+1)/files.length
+    }
+   }
+   cancelAnimationFrame(frame)
+   paint(100)
+  }
+  if(version==='winter55'&&params.get('preview')!=='1'&&!canResume()&&!navigator.connection?.saveData)await preload()
   document.open();document.write(doc);document.close()
  }catch{
   info.textContent='这次没能打开圣诞礼物'
